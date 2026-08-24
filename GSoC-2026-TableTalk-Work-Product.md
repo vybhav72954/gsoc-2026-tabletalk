@@ -1,10 +1,22 @@
 # GSoC 2026 Work Product: TableTalk
 
-**Contributor:** Vybhav Chaturvedi
-**Organization:** HumanAI
-**Project:** TableTalk, a multisensory storytelling platform for tabletop games
-**Mentor / Project Lead:** Prof. Matt Davis, Theatre & Dance, University of Alabama
-**Code:** [PR #13](https://github.com/mjdavis9/tabletalk-humanai/pull/13) (23 scripts, 15 write-ups) and [PR #12](https://github.com/mjdavis9/tabletalk-humanai/pull/12) (merged, earlier pipeline work)
+This was a good summer. I came into it expecting to build a tone classifier, and
+spent most of it building the thing that tells you whether a tone classifier is
+working. That turned out to be the harder half, and the more useful one. A lot of
+what follows is negative results, written up the way they actually happened,
+including the two occasions where the fault was in my own measurement rather than
+in the model.
+
+I spent Summer of Code 2026 working on TableTalk with HumanAI. TableTalk is a
+multisensory storytelling platform for tabletop games: the idea is that sound and
+lighting should follow the story instead of being cued by hand. Prof. Matt Davis,
+of Theatre and Dance at the University of Alabama, leads the project and mentored
+me through it. My side of the work was the modelling and the measurement.
+
+All of the code sits in two pull requests on the project repository.
+[PR #13](https://github.com/mjdavis9/tabletalk-humanai/pull/13) is the bulk of it,
+23 scripts and 15 write-ups. [PR #12](https://github.com/mjdavis9/tabletalk-humanai/pull/12)
+was merged earlier in the summer and carries the pipeline work that came before.
 
 ---
 
@@ -36,7 +48,7 @@ main thing this project learned.
 1 episode segmented into 32 beats and fully annotated, 1 held-out episode, 159
 episodes analysed at corpus scale, 9 of 13 experiments reproducible at zero cost.
 
-![Agreement on the tone of 32 beats](https://raw.githubusercontent.com/vybhav72954/gsoc-2026-tabletalk/main/figures/01-agreement.png)
+![Agreement on the tone of 32 beats](https://raw.githubusercontent.com/vybhav72954/gsoc-2026-tabletalk/master/figures/01-agreement.png)
 
 *Every value here should be read against the 0.782 ceiling, which is the model
 against byte-identical input. The achievable range was never 0 to 1.*
@@ -127,7 +139,7 @@ on the other, so the honest accuracy is **plus or minus 5 points, not 3**.
 DM-assigned audio is probably not the DM. There is no reference diarization, so
 precision and recall are unmeasured.
 
-![Speaker isolation validated against transcript word share](https://raw.githubusercontent.com/vybhav72954/gsoc-2026-tabletalk/main/figures/02-diarization.png)
+![Speaker isolation validated against transcript word share](https://raw.githubusercontent.com/vybhav72954/gsoc-2026-tabletalk/master/figures/02-diarization.png)
 
 ---
 
@@ -231,7 +243,7 @@ cue-rich material is the build-up.
 Four signals, one question: do the dramatic boundaries a human drew show up in
 the data at all?
 
-![Beat boundary alignment across four signals](https://raw.githubusercontent.com/vybhav72954/gsoc-2026-tabletalk/main/figures/03-beat-alignment.png)
+![Beat boundary alignment across four signals](https://raw.githubusercontent.com/vybhav72954/gsoc-2026-tabletalk/master/figures/03-beat-alignment.png)
 
 Three say no. Acoustic valence says yes, and that was not predicted. Two
 unrelated signals independently agreeing that the boundaries are not acoustically
@@ -349,7 +361,7 @@ that were already shown to be indistinct were merged.
 **The model is not failing to hear the scene. It is failing to choose between
 labels that are not distinct.**
 
-![12 labels collapse into 5 measurable groups](https://raw.githubusercontent.com/vybhav72954/gsoc-2026-tabletalk/main/figures/04-label-collapse.png)
+![12 labels collapse into 5 measurable groups](https://raw.githubusercontent.com/vybhav72954/gsoc-2026-tabletalk/master/figures/04-label-collapse.png)
 
 Corroborating this from three directions that never touch each other:
 
@@ -577,11 +589,11 @@ One per experiment, including the ones that failed, in
 
 ## 13. Acknowledgements
 
-Thanks to **Prof. Matt Davis** for the project, the domain expertise, and for
-annotating 32 beats by hand so there was something to measure against;
-**Megan** for the tone vocabulary and for taking the redundancy findings as a
-design problem rather than a complaint; and **Sam** for clearing the source
-material.
+Thanks to **Prof. Matt Davis** for the project, for the domain expertise, and for
+annotating 32 beats by hand so that there was something to measure against. To
+**Megan**, for the tone vocabulary, and for taking the redundancy findings as a
+design problem rather than as a complaint. And to **Mark Barry**, for the support
+across the whole of Summer of Code.
 
 The single most valuable thing I was given was a lab culture that treats a
 documented negative as a result. Most of what is above is a negative, and the
