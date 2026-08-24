@@ -592,7 +592,7 @@ One per experiment, including the ones that failed, in
 Thanks to **Prof. Matt Davis** for the project, for the domain expertise, and for
 annotating 32 beats by hand so that there was something to measure against. To
 **Megan**, for the tone vocabulary, and for taking the redundancy findings as a
-design problem rather than as a complaint. And to **Mark Barry**, for the support
+design problem rather than as a complaint. And to **Prof. Mark Barry**, for the support
 across the whole of Summer of Code.
 
 The single most valuable thing I was given was a lab culture that treats a
